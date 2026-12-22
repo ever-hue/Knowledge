@@ -6,104 +6,47 @@
 <title>The knowledge</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{
-  --h:42; --s:58%; --l:62%;
-  --acc:hsl(var(--h),var(--s),var(--l));
-  --line:hsla(var(--h),var(--s),var(--l),.55);
-  --bg:#0a0908; --card:#141210; --fg:#f2eadf; --muted:#9c9284;
-}
-:root.light{
-  --bg:#f6f1e7; --card:#fffdf8; --fg:#221d16; --muted:#7a6f60;
-}
+:root{--h:42;--s:58%;--l:62%;--acc:hsl(var(--h),var(--s),var(--l));--line:hsla(var(--h),var(--s),var(--l),.55);--bg:#0a0908;--card:#141210;--fg:#f2eadf;--muted:#9c9284}
+:root.light{--bg:#f6f1e7;--card:#fffdf8;--fg:#221d16;--muted:#7a6f60}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{
-  margin:0;background:var(--bg);color:var(--fg);
-  font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  transition:background .35s,color .35s;
-  overscroll-behavior-y:contain;
-}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transition:background .35s,color .35s;overscroll-behavior-y:contain}
 main{max-width:680px;margin:auto;padding:16px 14px 110px}
 h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:.3px}
 h1{font-size:26px;margin:4px 0 14px}
-h2{font-size:20px;margin:10px 0}
 h3{font-size:16px;margin:14px 0 4px;color:var(--acc)}
 small{opacity:.7}
-button{
-  font:inherit;color:var(--fg);background:var(--card);
-  border:1px solid var(--line);border-radius:14px;padding:11px 14px;
-  cursor:pointer;transition:transform .15s,opacity .2s,border-color .25s,box-shadow .25s;
-}
+ul{padding-left:20px;margin:6px 0}
+button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;transition:transform .15s,opacity .2s,border-color .25s,box-shadow .25s}
 button:active{transform:scale(.975)}
 button:disabled{cursor:default}
-.tile{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  width:100%;text-align:left;margin:9px 0;padding:15px 16px;
-  box-shadow:0 0 0 1px hsla(var(--h),var(--s),var(--l),.12) inset;
-}
+.tile{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;margin:9px 0;padding:15px 16px;box-shadow:0 0 0 1px hsla(var(--h),var(--s),var(--l),.12) inset}
 .tile:disabled{opacity:.42;border-color:hsla(var(--h),var(--s),var(--l),.25)}
 .tile small{font-size:12px;color:var(--muted)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-button.on,button.main{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
-details,.box{
-  background:var(--card);border:1px solid var(--line);border-radius:16px;
-  padding:12px 16px;margin:10px 0;
-}
-summary{font-weight:600;cursor:pointer;color:var(--fg)}
-details[open]{box-shadow:0 0 0 1px hsla(var(--h),var(--s),var(--l),.25) inset}
 .screen{display:none}
 .screen.show{display:block;animation:in .28s ease-out}
-details[open]>:not(summary),#q>*{animation:in .22s ease-out}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.tabs{
-  position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;
-  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-  background:var(--bg);border-top:1px solid var(--line);
-  transition:background .35s,border-color .35s;
-}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transition:background .35s,border-color .35s}
 .tabs button{flex:1}
 label{display:block;margin:12px 0 4px;color:var(--muted);font-size:14px}
 input[type=range]{width:100%;accent-color:var(--acc)}
-#hue{
-  appearance:none;-webkit-appearance:none;height:12px;border-radius:6px;
-  background:linear-gradient(90deg,#f33,#fd3,#3d5,#3dd,#46f,#d4d,#f33);
-}
-#hue::-webkit-slider-thumb{
-  -webkit-appearance:none;width:24px;height:24px;border-radius:50%;
-  background:var(--acc);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4);
-}
+#hue{appearance:none;-webkit-appearance:none;height:12px;border-radius:6px;background:linear-gradient(90deg,#f33,#fd3,#3d5,#3dd,#46f,#d4d,#f33)}
+#hue::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--acc);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .swatches{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
 .dot{width:40px;height:40px;border-radius:50%;padding:0;border:2px solid var(--fg);transition:transform .15s}
 .dot:active{transform:scale(.92)}
-.dot.sel{outline:2px solid var(--acc);outline-offset:3px}
-
-/* Загрузка */
-#splash{
-  position:fixed;inset:0;z-index:99;background:#000;color:#cfc3b5;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
-  transition:opacity .6s ease;
-}
+#splash{position:fixed;inset:0;z-index:99;background:#000;color:#cfc3b5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;transition:opacity .6s ease}
 #splash.hide{opacity:0;pointer-events:none}
-.splash-logo{
-  width:min(68vw,260px);aspect-ratio:1;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;position:relative;
-  background:radial-gradient(circle at 30% 25%,#25211c,#0c0a09 65%);
-  box-shadow:inset 0 0 0 1px rgba(207,183,143,.35), 0 0 40px rgba(207,183,143,.12);
-  animation:logoIn 1s ease-out both;
-}
+.splash-logo{width:min(68vw,260px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 25%,#25211c,#0c0a09 65%);box-shadow:inset 0 0 0 1px rgba(207,183,143,.35),0 0 40px rgba(207,183,143,.12);animation:logoIn 1s ease-out both}
 @keyframes logoIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 .splash-logo svg{width:78%;height:78%}
 .bar{width:min(60vw,240px);height:4px;border-radius:2px;background:#2a2622;overflow:hidden}
 .bar i{display:block;height:100%;background:#cfb78f;transform-origin:left;animation:load 3.4s cubic-bezier(.4,0,.3,1) forwards}
 @keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-
-@media (prefers-reduced-motion:reduce){
-  .screen.show,#q>*,details[open]>*,.splash-logo{animation:none!important}
-}
 </style>
 </head>
 <body>
-
 <div id="splash">
   <div class="splash-logo">
     <svg viewBox="0 0 200 200" fill="none" stroke="#d8c7a8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -111,15 +54,12 @@ input[type=range]{width:100%;accent-color:var(--acc)}
       <path d="M100 50v62"/>
       <path d="M52 142l36-10 18 7 18-7 36 10-36 10-18-6-18 6z"/>
       <path d="M52 142v12l36 10 18-6 18 6 36-10v-12"/>
-      <path d="M48 74l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#d8c7a8" stroke="none"/>
-      <path d="M152 104l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5z" fill="#d8c7a8" stroke="none"/>
     </svg>
   </div>
   <div class="bar"><i></i></div>
 </div>
 
 <main>
-  <!-- Главная -->
   <div class="screen show" id="home">
     <h1>The knowledge</h1>
     <p><small>Выберите раздел</small></p>
@@ -127,7 +67,6 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <button class="tile" onclick="show('settings')">⚙️ Настройки <span>›</span></button>
   </div>
 
-  <!-- Предметы -->
   <div class="screen" id="subjects">
     <h1>Предметы</h1>
     <button class="tile" onclick="show('geo')">🌍 География <span>›</span></button>
@@ -145,139 +84,28 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <div class="row"><button onclick="show('home')">← Назад</button></div>
   </div>
 
-  <!-- География: список параграфов -->
   <div class="screen" id="geo">
     <h1>География</h1>
     <p><small>Выберите параграф</small></p>
-    <button class="tile" onclick="show('p16')">§ 16. Транспортная инфраструктура (1) <span>›</span></button>
-    <button class="tile" onclick="show('p17')">§ 17. Транспортная инфраструктура (2) <span>›</span></button>
-    <button class="tile" onclick="show('p18')">§ 18. Социальная инфраструктура <span>›</span></button>
-    <button class="tile" onclick="show('p20')">§ 20. Информационная инфраструктура <span>›</span></button>
+    <div id="geo-list"></div>
     <div class="row"><button onclick="show('subjects')">← К предметам</button></div>
   </div>
 
-  <!-- § 16 -->
-  <div class="screen" id="p16">
-    <h1>§ 16. Транспортная инфраструктура (1)</h1>
-    <h3>Роль транспорта</h3>
-    <ul>
-      <li>Транспорт — важная составляющая инфраструктуры, связывает районы страны.</li>
-      <li>Главная задача — перевозка грузов и пассажиров.</li>
-      <li>Виды транспорта: сухопутный (железнодорожный, автомобильный), водный (морской, речной), воздушный, трубопроводный, электронный.</li>
-    </ul>
-    <h3>Инфраструктурный комплекс</h3>
-    <ul>
-      <li>Производственная, транспортная, социальная, информационная инфраструктура.</li>
-      <li>Транспорт — «кровеносная система» экономики.</li>
-    </ul>
-    <h3>Железнодорожный транспорт</h3>
-    <ul>
-      <li>Не зависит от погоды и времени года, работает круглогодично.</li>
-      <li>Основные магистрали: Транссибирская, Байкало-Амурская (БАМ), Южносибирская.</li>
-      <li>В европейской части — радиально-кольцевая сеть с центром в Москве.</li>
-    </ul>
-    <h3>Автомобильный транспорт</h3>
-    <ul>
-      <li>Самый распространённый, гибкий, доставляет грузы «до двери».</li>
-      <li>Лидирует по объёму перевозок пассажиров и коротких грузов.</li>
-      <li>Один из самых дорогих видов транспорта.</li>
-    </ul>
-    <h3>Трубопроводный транспорт</h3>
-    <ul>
-      <li>Самый экономичный для перекачки нефти, газа, нефтепродуктов.</li>
-      <li>Работает круглогодично, не зависит от рельефа и погоды.</li>
-    </ul>
+  <div class="screen" id="reader">
+    <h1 id="reader-title">Параграф</h1>
+    <div id="reader-body"></div>
     <div class="row"><button onclick="show('geo')">← К параграфам</button></div>
   </div>
 
-  <!-- § 17 -->
-  <div class="screen" id="p17">
-    <h1>§ 17. Транспортная инфраструктура (2)</h1>
-    <h3>Водный транспорт</h3>
-    <ul>
-      <li>Речной и морской. В России — важная роль на Севере и Дальнем Востоке.</li>
-      <li>Преимущества: дешёвый, большая грузоподъёмность.</li>
-      <li>Недостатки: зависимость от навигации, замерзание рек и морей.</li>
-      <li>Крупнейшие морские порты: Новороссийск, Санкт-Петербург, Мурманск, Владивосток, Архангельск.</li>
-    </ul>
-    <h3>Авиационный транспорт</h3>
-    <ul>
-      <li>Самый дорогой, но самый быстрый.</li>
-      <li>Незаменим для дальних перевозок пассажиров и в труднодоступных районах.</li>
-      <li>Главные авиаузлы: Москва, Санкт-Петербург, Екатеринбург, Новосибирск.</li>
-    </ul>
-    <h3>Транспортные узлы и магистрали</h3>
-    <ul>
-      <li>Транспортный узел — пункт, где сходятся несколько видов транспорта.</li>
-      <li>Магистрали — главные, самые мощные транспортные пути.</li>
-      <li>Крупнейшие узлы: Москва, Санкт-Петербург.</li>
-    </ul>
-    <div class="row"><button onclick="show('geo')">← К параграфам</button></div>
-  </div>
-
-  <!-- § 18 -->
-  <div class="screen" id="p18">
-    <h1>§ 18. Социальная инфраструктура</h1>
-    <h3>Сфера услуг</h3>
-    <ul>
-      <li>Услуга — деятельность, не создающая нового продукта, но меняющая качество жизни.</li>
-      <li>Отрасли: торговля, транспорт, связь, ЖКХ, бытовые, медицинские, образовательные, финансовые, культурные услуги.</li>
-      <li>Услуги бывают материальные и нематериальные.</li>
-    </ul>
-    <h3>Территориальная организация</h3>
-    <ul>
-      <li>Учреждения сферы услуг размещаются ближе к потребителю.</li>
-      <li>По частоте спроса: ежедневные, периодические, эпизодические.</li>
-      <li>В городах — центры обслуживания, в сельской местности — меньшее число учреждений.</li>
-    </ul>
-    <h3>Значение</h3>
-    <ul>
-      <li>От развития социальной инфраструктуры зависит качество жизни населения.</li>
-      <li>В сельской местности плотность учреждений ниже, поэтому часть услуг доступна реже.</li>
-    </ul>
-    <div class="row"><button onclick="show('geo')">← К параграфам</button></div>
-  </div>
-
-  <!-- § 20 -->
-  <div class="screen" id="p20">
-    <h1>§ 20. Информационная инфраструктура</h1>
-    <h3>Роль информации и связи</h3>
-    <ul>
-      <li>Информация и связь играют определяющую роль в современной экономике.</li>
-      <li>Связь — средство приёма и передачи информации.</li>
-      <li>Развитие: почта → телеграф → телефон → радио → интернет → мобильная связь.</li>
-    </ul>
-    <h3>Информационное пространство</h3>
-    <ul>
-      <li>Включает информационные ресурсы, технологии и системы связи.</li>
-      <li>Основные элементы: сбор и хранение, обработка, приём и передача, телекоммуникации.</li>
-      <li>Информационная безопасность — защита данных и сетей.</li>
-    </ul>
-    <h3>Информационные услуги</h3>
-    <ul>
-      <li>Электронная торговля, интернет, дистанционное образование, онлайн-госуслуги, электронные финансы, СМИ.</li>
-      <li>Развитие связи влияет на размещение населения и хозяйства.</li>
-    </ul>
-    <div class="row"><button onclick="show('geo')">← К параграфам</button></div>
-  </div>
-
-  <!-- Настройки -->
   <div class="screen" id="settings">
     <h1>Настройки</h1>
     <button class="tile" onclick="toggleTheme()">🎨 Сменить тему <span id="theme-state">Тёмная</span></button>
-
     <label for="hue">Оттенок</label>
     <input type="range" id="hue" min="0" max="360" value="42" oninput="setHue(this.value)">
-
     <label for="sat">Насыщенность</label>
     <input type="range" id="sat" min="20" max="95" value="58" oninput="setSat(this.value)">
-
     <label for="lum">Яркость</label>
     <input type="range" id="lum" min="40" max="80" value="62" oninput="setLum(this.value)">
-
-    <label>Готовые цвета</label>
-    <div class="swatches" id="swatches"></div>
-
     <div class="row"><button onclick="show('home')">← Назад</button></div>
   </div>
 </main>
@@ -289,77 +117,107 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 </div>
 
 <script>
+const GEO = {
+  1:{title:"§ 1. Развитие хозяйства",body:"<ul><li>Хозяйство — сфера производства и потребления благ и услуг.</li><li>Три капитала: природно-ресурсный, человеческий, производственный.</li><li>Структура: отраслевая, функциональная, территориальная.</li><li>Секторы: первичный, вторичный, третичный, четвертичный.</li></ul>"},
+  2:{title:"§ 2. Особенности экономики России",body:"<ul><li>Оценка по ВВП, структуре хозяйства, ИЧР.</li><li>Показатели России близки к среднемировым.</li><li>Плюсы: ресурсы, кадры; минусы: климат, расстояния.</li></ul>"},
+  3:{title:"§ 3. Факторы размещения хозяйства",body:"<p>Размещение зависит от сырья, топлива, транспорта, потребителя, трудовых ресурсов и экологии.</p>"},
+  4:{title:"§ 4. Топливно-энергетический комплекс",body:"<p>ТЭК объединяет добычу топлива и производство электроэнергии.</p>"},
+  5:{title:"§ 5. Нефтяная и газовая промышленность",body:"<p>Главные районы добычи — Западная Сибирь, Волго-Урал, шельф. Крупнейшие месторождения: Самотлор, Уренгой, Ямбург.</p>"},
+  6:{title:"§ 6. Угольная промышленность",body:"<p>Основные бассейны: Кузнецкий, Печорский, Канско-Ачинский.</p>"},
+  7:{title:"§ 7. Электроэнергетика",body:"<p>ТЭС, ГЭС, АЭС. Большая часть энергии — ТЭС, крупные ГЭС на Волге, Енисее, Ангаре.</p>"},
+  8:{title:"§ 8. Металлургический комплекс",body:"<p>Чёрная и цветная металлургия, связаны с рудой, топливом и машиностроением.</p>"},
+  9:{title:"§ 9. Чёрная металлургия",body:"<p>Чугун, сталь, прокат. Базы: Уральская, Центральная, Сибирская.</p>"},
+  10:{title:"§ 10. Цветная металлургия",body:"<p>Алюминий, медь, никель. Тяготеет к сырью и дешёвой энергии.</p>"},
+  11:{title:"§ 11. Машиностроение",body:"<p>Машины, оборудование, транспорт. Тяготеет к потребителю, кадрам и науке.</p>"},
+  12:{title:"§ 12. Химическая промышленность",body:"<p>Удобрения, полимеры, волокна. Сырьё: нефть, газ, уголь.</p>"},
+  13:{title:"§ 13. Лесная промышленность",body:"<p>Лесозаготовка, деревообработка, ЦБП. Районы: Сибирь, Урал, Северо-Запад.</p>"},
+  14:{title:"§ 14. Сельское хозяйство. Растениеводство",body:"<p>Зерновые, технические, овощи. Районы: Черноземье, Поволжье, Северный Кавказ.</p>"},
+  15:{title:"§ 15. Животноводство",body:"<p>Скотоводство, свиноводство, овцеводство, птицеводство.</p>"},
+  16:{
+    title:"§ 16. Транспортная инфраструктура (1)",
+    body:"<h3>Роль транспорта</h3><ul><li>Транспорт — важная составляющая инфраструктуры, связывает районы страны.</li><li>Главная задача — перевозка грузов и пассажиров.</li><li>Виды: сухопутный (железнодорожный, автомобильный), водный (морской, речной), воздушный, трубопроводный, электронный.</li></ul><h3>Инфраструктурный комплекс</h3><ul><li>Производственная, транспортная, социальная, информационная инфраструктура.</li><li>Транспорт — «кровеносная система» экономики.</li></ul><h3>Железнодорожный транспорт</h3><ul><li>Не зависит от погоды и времени года, работает круглогодично.</li><li>Основные магистрали: Транссибирская, БАМ, Южносибирская.</li><li>В европейской части — радиально-кольцевая сеть с центром в Москве.</li></ul><h3>Автомобильный транспорт</h3><ul><li>Самый распространённый, гибкий, доставляет грузы «до двери».</li><li>Лидирует по объёму перевозок пассажиров и коротких грузов.</li><li>Один из самых дорогих видов транспорта.</li></ul><h3>Трубопроводный транспорт</h3><ul><li>Самый экономичный для перекачки нефти, газа, нефтепродуктов.</li><li>Работает круглогодично, не зависит от рельефа и погоды.</li></ul>"
+  },
+  17:{
+    title:"§ 17. Транспортная инфраструктура (2)",
+    body:"<h3>Водный транспорт</h3><ul><li>Речной и морской. В России — важная роль на Севере и Дальнем Востоке.</li><li>Преимущества: дешёвый, большая грузоподъёмность.</li><li>Недостатки: зависимость от навигации, замерзание рек и морей.</li><li>Крупнейшие морские порты: Новороссийск, Санкт-Петербург, Мурманск, Владивосток, Архангельск.</li></ul><h3>Авиационный транспорт</h3><ul><li>Самый дорогой, но самый быстрый.</li><li>Незаменим для дальних перевозок пассажиров и в труднодоступных районах.</li><li>Главные авиаузлы: Москва, Санкт-Петербург, Екатеринбург, Новосибирск.</li></ul><h3>Транспортные узлы и магистрали</h3><ul><li>Транспортный узел — пункт, где сходятся несколько видов транспорта.</li><li>Магистрали — главные, самые мощные транспортные пути.</li><li>Крупнейшие узлы: Москва, Санкт-Петербург.</li></ul>"
+  },
+  18:{
+    title:"§ 18. Социальная инфраструктура",
+    body:"<h3>Сфера услуг</h3><ul><li>Услуга — деятельность, не создающая нового продукта, но меняющая качество жизни.</li><li>Отрасли: торговля, транспорт, связь, ЖКХ, бытовые, медицинские, образовательные, финансовые, культурные услуги.</li><li>Услуги бывают материальные и нематериальные.</li></ul><h3>Территориальная организация</h3><ul><li>Учреждения сферы услуг размещаются ближе к потребителю.</li><li>По частоте спроса: ежедневные, периодические, эпизодические.</li><li>В городах — центры обслуживания, в сельской местности — меньшее число учреждений.</li></ul><h3>Значение</h3><ul><li>От развития социальной инфраструктуры зависит качество жизни населения.</li><li>В сельской местности плотность учреждений ниже, поэтому часть услуг доступна реже.</li></ul>"
+  },
+  19:{title:"§ 19. Сфера услуг",body:"<p>Материальные и нематериальные услуги. В городах — центры обслуживания, в сельской местности учреждений меньше.</p>"},
+  20:{
+    title:"§ 20. Информационная инфраструктура",
+    body:"<h3>Роль информации и связи</h3><ul><li>Информация и связь играют определяющую роль в современной экономике.</li><li>Связь — средство приёма и передачи информации.</li><li>Развитие: почта → телеграф → телефон → радио → интернет → мобильная связь.</li></ul><h3>Информационное пространство</h3><ul><li>Включает информационные ресурсы, технологии и системы связи.</li><li>Основные элементы: сбор и хранение, обработка, приём и передача, телекоммуникации.</li><li>Информационная безопасность — защита данных и сетей.</li></ul><h3>Информационные услуги</h3><ul><li>Электронная торговля, интернет, дистанционное образование, онлайн-госуслуги, электронные финансы, СМИ.</li><li>Развитие связи влияет на размещение населения и хозяйства.</li></ul>"
+  },
+  21:{title:"§ 21. Информационное общество",body:"<p>Рост роли информации и знаний, развитие ИКТ и цифровых сервисов.</p>"},
+  22:{title:"§ 22. Рекреационное хозяйство",body:"<p>Рекреация — восстановление сил и здоровья. Районы: Кавказ, Крым, Алтай, Байкал.</p>"},
+  23:{title:"§ 23. Наука и образование",body:"<p>Наука — фактор развития экономики. Центры: Москва, Санкт-Петербург, Новосибирск.</p>"},
+  24:{title:"§ 24. Здравоохранение",body:"<p>Сохранение и укрепление здоровья населения, доступность медицинской помощи.</p>"},
+  25:{title:"§ 25. Жилищно-коммунальное хозяйство",body:"<p>Жильё и коммунальные услуги: водоснабжение, отопление, канализация, электричество.</p>"},
+  26:{title:"§ 26. Торговля и общественное питание",body:"<p>Розничная и оптовая торговля, кафе и рестораны, онлайн-торговля.</p>"},
+  27:{title:"§ 27. Бытовое обслуживание",body:"<p>Ремонт, пошив, химчистка, парикмахерские; услуги размещаются ближе к потребителю.</p>"},
+  28:{title:"§ 28. Культура и искусство",body:"<p>Театры, музеи, библиотеки; культурное наследие как ресурс развития.</p>"},
+  29:{title:"§ 29. Туризм в России",body:"<p>Познавательный, рекреационный, экологический и деловой туризм; главные районы — Москва, Санкт-Петербург, Кавказ, Байкал.</p>"},
+  30:{title:"§ 30. Хозяйство Центральной России",body:"<p>Ядро экономики: машиностроение, химия, наука. Главный центр — Москва.</p>"},
+  31:{title:"§ 31. Хозяйство Северо-Запада",body:"<p>Санкт-Петербург — крупный центр; машиностроение, судостроение, химия, лесная промышленность.</p>"},
+  32:{title:"§ 32. Хозяйство Европейского Севера",body:"<p>Лесная, горнодобывающая, металлургическая промышленность; порты Архангельск и Мурманск.</p>"},
+  33:{title:"§ 33. Хозяйство Поволжья",body:"<p>Автомобилестроение, нефтехимия, энергетика; сельское хозяйство — зерно, подсолнечник, овощи.</p>"},
+  34:{title:"§ 34. Хозяйство Северного Кавказа",body:"<p>Сельское хозяйство (зерно, виноград, фрукты), курорты и туризм.</p>"},
+  35:{title:"§ 35. Хозяйство Урала",body:"<p>Металлургия, машиностроение, химия; богатые минеральные ресурсы.</p>"},
+  36:{title:"§ 36. Хозяйство Западной Сибири",body:"<p>Нефтегазовая промышленность — основа; месторождения Самотлор, Уренгой, Ямбург.</p>"},
+  37:{title:"§ 37. Хозяйство Восточной Сибири",body:"<p>Цветная металлургия, лесная промышленность, крупные ГЭС на Енисее и Ангаре.</p>"},
+  38:{title:"§ 38. Хозяйство Дальнего Востока",body:"<p>Рыбная, горнодобывающая, лесная промышленность; порты Владивосток, Находка, Ванино.</p>"},
+  39:{title:"§ 39. Внешние экономические связи",body:"<p>Экспорт топлива, металлов, леса, зерна; импорт машин, оборудования, продовольствия.</p>"},
+  40:{title:"§ 40. Россия в мировой экономике",body:"<p>Россия — крупная экономика; задачи: диверсификация, высокие технологии, несырьевой экспорт.</p>"}
+};
+
 function show(id){
   document.querySelectorAll('.screen').forEach(el=>el.classList.remove('show'));
   document.getElementById(id).classList.add('show');
   window.scrollTo(0,0);
 }
-
+function openPar(p){
+  const item=GEO[p]||{title:'§ '+p, body:'<p>Конспект скоро…</p>'};
+  document.getElementById('reader-title').textContent=item.title;
+  document.getElementById('reader-body').innerHTML=item.body;
+  show('reader');
+}
+function renderGeo(){
+  const box=document.getElementById('geo-list');
+  box.innerHTML='';
+  for(let i=1;i<=40;i++){
+    const b=document.createElement('button');
+    b.className='tile';
+    const t=(GEO[i]&&GEO[i].title)||('§ '+i+'. Параграф');
+    b.innerHTML='<span>'+t+'</span><span>›</span>';
+    b.onclick=()=>openPar(i);
+    box.appendChild(b);
+  }
+}
 function applyVars(h,s,l){
   const r=document.documentElement;
-  r.style.setProperty('--h',h);
-  r.style.setProperty('--s',s+'%');
-  r.style.setProperty('--l',l+'%');
+  r.style.setProperty('--h',h); r.style.setProperty('--s',s+'%'); r.style.setProperty('--l',l+'%');
 }
-function setHue(v){ applyVars(v, localStorage.getItem('sat')||58, localStorage.getItem('lum')||62); localStorage.setItem('hue',v); }
-function setSat(v){ applyVars(localStorage.getItem('hue')||42, v, localStorage.getItem('lum')||62); localStorage.setItem('sat',v); }
-function setLum(v){ applyVars(localStorage.getItem('hue')||42, localStorage.getItem('sat')||58, v); localStorage.setItem('lum',v); }
-
+function setHue(v){ applyVars(v,localStorage.getItem('sat')||58,localStorage.getItem('lum')||62); localStorage.setItem('hue',v); }
+function setSat(v){ applyVars(localStorage.getItem('hue')||42,v,localStorage.getItem('lum')||62); localStorage.setItem('sat',v); }
+function setLum(v){ applyVars(localStorage.getItem('hue')||42,localStorage.getItem('sat')||58,v); localStorage.setItem('lum',v); }
 function toggleTheme(){
-  const r=document.documentElement;
-  r.classList.toggle('light');
-  document.getElementById('theme-state').textContent = r.classList.contains('light') ? 'Светлая' : 'Тёмная';
-  try{ localStorage.setItem('theme', r.classList.contains('light')?'light':'dark'); }catch(e){}
+  const r=document.documentElement; r.classList.toggle('light');
+  document.getElementById('theme-state').textContent=r.classList.contains('light')?'Светлая':'Тёмная';
+  try{ localStorage.setItem('theme',r.classList.contains('light')?'light':'dark'); }catch(e){}
 }
-
-const presets=[
-  {name:'Золото', h:42, s:58, l:62},
-  {name:'Медь',   h:24, s:65, l:58},
-  {name:'Платина',h:210,s:15, l:70},
-  {name:'Изумруд',h:145,s:50, l:50},
-  {name:'Сапфир', h:220,s:60, l:58},
-  {name:'Рубин',  h:350,s:62, l:56}
-];
-const sw=document.getElementById('swatches');
-presets.forEach((p)=>{
-  const b=document.createElement('button');
-  b.className='dot';
-  b.title=p.name;
-  b.style.background=`hsl(${p.h},${p.s}%,${p.l}%)`;
-  b.onclick=()=>{
-    applyVars(p.h,p.s,p.l);
-    localStorage.setItem('hue',p.h); localStorage.setItem('sat',p.s); localStorage.setItem('lum',p.l);
-    document.getElementById('hue').value=p.h;
-    document.getElementById('sat').value=p.s;
-    document.getElementById('lum').value=p.l;
-    document.querySelectorAll('.dot').forEach(d=>d.classList.remove('sel'));
-    b.classList.add('sel');
-  };
-  sw.appendChild(b);
-});
-
 try{
-  if(localStorage.getItem('theme')==='light'){
-    document.documentElement.classList.add('light');
-    document.getElementById('theme-state').textContent='Светлая';
-  }
-  const h=localStorage.getItem('hue'), s=localStorage.getItem('sat'), l=localStorage.getItem('lum');
-  if(h) { document.documentElement.style.setProperty('--h',h); document.getElementById('hue').value=h; }
-  if(s) { document.documentElement.style.setProperty('--s',s+'%'); document.getElementById('sat').value=s; }
-  if(l) { document.documentElement.style.setProperty('--l',l+'%'); document.getElementById('lum').value=l; }
+  if(localStorage.getItem('theme')==='light'){ document.documentElement.classList.add('light'); document.getElementById('theme-state').textContent='Светлая'; }
+  const h=localStorage.getItem('hue'),s=localStorage.getItem('sat'),l=localStorage.getItem('lum');
+  if(h){ document.documentElement.style.setProperty('--h',h); document.getElementById('hue').value=h; }
+  if(s){ document.documentElement.style.setProperty('--s',s+'%'); document.getElementById('sat').value=s; }
+  if(l){ document.documentElement.style.setProperty('--l',l+'%'); document.getElementById('lum').value=l; }
 }catch(e){}
 
-setTimeout(()=>{
-  const s=document.getElementById('splash');
-  if(s){ s.classList.add('hide'); setTimeout(()=>s.remove(),700); }
-}, 3600);
-
-if(window.Telegram && Telegram.WebApp){
-  try{
-    Telegram.WebApp.ready();
-    Telegram.WebApp.expand();
-  }catch(e){}
-}
+renderGeo();
+setTimeout(()=>{ const s=document.getElementById('splash'); if(s){ s.classList.add('hide'); setTimeout(()=>s.remove(),700); } },3600);
+if(window.Telegram&&Telegram.WebApp){ try{ Telegram.WebApp.ready(); Telegram.WebApp.expand(); }catch(e){} }
 </script>
 </body>
 </html>
