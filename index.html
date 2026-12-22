@@ -2,70 +2,143 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The knowledge</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>География: инфраструктура России</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--h:42;--s:55%;--l:60%;--acc:hsl(var(--h),var(--s),var(--l));--line:hsla(var(--h),var(--s),var(--l),.55);--bg:#0b0a09;--card:#151311;--fg:#f1ebe2}
-:root.light{--bg:#f7f3ec;--card:#fffdf9;--fg:#24201a}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif;transition:background .3s,color .3s}
-main{max-width:680px;margin:auto;padding:16px 14px 100px}
-h1,h2{font-family:Georgia,serif;font-weight:500}h1{font-size:26px;margin:4px 0 14px}h2{font-size:20px;margin:10px 0}h3{font-size:16px;margin:14px 0 4px;color:var(--acc)}
-ul{padding-left:20px;margin:6px 0}small{opacity:.65}
-button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;transition:transform .15s,opacity .2s}
-button:active{transform:scale(.97)}
-button:disabled{cursor:default}
-.tile{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;margin:9px 0;padding:15px 16px}
-.tile:disabled:not(.o){opacity:.4;border-color:hsla(var(--h),var(--s),var(--l),.3)}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-button.on,button.main{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);color:var(--acc)}
-details,.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:10px 0}
+:root{--bg:var(--tg-theme-bg-color,#fff);--fg:var(--tg-theme-text-color,#1b1d21);--card:var(--tg-theme-secondary-bg-color,#f2f4f7);--acc:var(--tg-theme-button-color,#2774c9);--acct:var(--tg-theme-button-text-color,#fff)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:12px 14px 40px}
+h1{font-size:20px}h2{font-size:18px;margin:8px 0}h3{font-size:16px;margin:14px 0 4px}
+nav,.f{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;border:0;border-radius:10px;padding:9px 14px;background:var(--card);color:var(--fg);cursor:pointer}
+button.on,button.main{background:var(--acc);color:var(--acct)}
+details{background:var(--card);border-radius:12px;padding:10px 14px;margin:8px 0}
 summary{font-weight:600;cursor:pointer}
-.o{display:block;width:100%;text-align:left;margin:8px 0}
-.o.ok{background:#22764a;color:#fff}.o.no{background:#a83636;color:#fff}
-.screen{display:none}.screen.show{display:block;animation:in .3s ease-out}
-details[open]>:not(summary),#q>*{animation:in .25s ease-out}
-@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
-.tabs button{flex:1}
-label{display:block;margin:12px 0 4px}
-input[type=range]{width:100%;accent-color:var(--acc)}
-#hue{appearance:none;-webkit-appearance:none;height:12px;border-radius:6px;background:linear-gradient(90deg,#f33,#fd3,#3d5,#3dd,#46f,#d4d,#f33)}
-#hue::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--acc);border:3px solid #fff}
-.dot{width:40px;height:40px;border-radius:50%;padding:0;border:2px solid var(--fg)}
-#splash{
- position:fixed;
- inset:0;
- z-index:9;
- background:#000;
- color:#cfc3b5;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:28px;
- animation:bye .5s 3.6s forwards;
-}
-
-#splash.hidden{
- display:none!important;
-}
-
-@keyframes bye{
- to{
-   opacity:0;
-   visibility:hidden;
-   pointer-events:none;
- }
-}
-@keyframes bye{to{opacity:0;visibility:hidden}}
-#splash img{width:min(70vw,300px);border-radius:50%;animation:logo 1s ease-out both}
-@keyframes logo{from{opacity:0;transform:scale(.9)}}
-.bar{width:min(60vw,240px);height:4px;border-radius:2px;background:#2a2622;overflow:hidden}
-.bar i{display:block;height:100%;background:#cfb78f;transform-origin:left;animation:load 3.5s cubic-bezier(.4,0,.3,1) forwards}
-@keyframes load{from{transform:scaleX(0)}}
-@media (prefers-reduced-motion:reduce){.screen.show,#splash img,#q>*,details[open]>*{animation:none!important}}
+ul{padding-left:20px;margin:6px 0}
+.o{display:block;width:100%;text-align:left;margin:7px 0}
+.o.ok{background:#2e9e5b;color:#fff}.o.no{background:#d64545;color:#fff}
+.hide{display:none}small{opacity:.7}
 </style>
 </head>
 <body>
-<div id="splash"><img src="data:image/jpeg;base64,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
+<main>
+<h1>Инфраструктура России</h1>
+<nav><button id="bn" class="on">Конспект</button><button id="bt">Тест</button></nav>
+
+<section id="notes">
+<details open><summary>§16. Транспорт: общее и сухопутный</summary>
+<p><b>Инфраструктура</b> — отрасли и виды деятельности, обслуживающие производство и жизнь общества; каркас хозяйства. Бывает производственная, транспортная, социальная, информационная.</p>
+<p><b>Главная задача транспорта</b> — перевозка грузов и пассажиров.</p>
+<h3>Виды</h3><ul><li>сухопутный: железнодорожный, автомобильный</li><li>водный: морской, речной</li><li>авиационный, трубопроводный, электронный (ЛЭП)</li></ul>
+<h3>Показатели</h3><ul><li><b>Грузооборот</b> = масса груза × расстояние</li><li><b>Пассажирооборот</b> = число пассажиров × расстояние</li></ul>
+<h3>Цифры (2017)</h3><ul><li>Ж/д: 17% грузов по массе, 45% грузооборота, среднее расстояние 1801 км</li><li>Авто: 65% грузов по массе, 5% грузооборота, 47 км</li><li>Ж/д + трубопроводы = 93% грузооборота</li></ul>
+<p>Сухопутные пути идут в основном по широте (запад–восток), реки — по меридиану (север–юг).</p>
+<h3>Железнодорожный — основной в России</h3><ul><li>не зависит от погоды и сезона, самый надёжный и регулярный</li><li>1837 — Петербург – Павловск; 1851 — Петербург – Москва</li><li>Транссиб: в основном достроен в 1903 (через Маньчжурию), по России — в 1916</li><li>Южносибирская: Тайшет – Абакан – Новокузнецк – … – Магнитогорск</li><li>БАМ: Тайшет – Братск – Усть-Кут – Тында – Комсомольск-на-Амуре – Советская Гавань</li><li>Гуще всего сеть в европейской части; от Москвы 11 магистралей</li></ul>
+<h3>Автомобильный</h3><ul><li>манёвренный, доставляет прямо потребителю; короткие и средние расстояния</li><li>один из самых дорогих, самый распространённый</li><li>дорог около 1,5 млн км, ~70% с твёрдым покрытием</li></ul>
+<h3>Трубопроводный</h3><ul><li>нефть, нефтепродукты, газ</li><li>работает круглый год, почти не зависит от рельефа, дешёвый, большая пропускная способность</li></ul>
+</details>
+
+<details><summary>§17. Водный и авиационный, развитие</summary>
+<h3>Речной</h3><ul><li>3/4 грузов — стройматериалы (песок, щебень, галька)</li><li>водных путей более 100 тыс. км</li><li>Волго-Камский бассейн — почти 2/3 грузооборота, Обь-Иртышский — 1/7</li><li>особенно важен на Крайнем Севере (Лена, Енисей)</li><li>минусы: реки замерзают, текут не в том направлении, куда идут грузы</li></ul>
+<h3>Морской</h3><ul><li>самая низкая себестоимость, самая большая грузоподъёмность</li><li>в основном внешняя торговля; каботаж — перевозки внутри страны</li></ul>
+<h3>Порты по бассейнам</h3><ul><li><b>Тихоокеанский:</b> Восточный, Находка, Владивосток, Ванино</li><li><b>Балтийский:</b> Санкт-Петербург, Усть-Луга, Приморск, Выборг, Калининград</li><li><b>Черноморско-Азовский:</b> Новороссийск, Туапсе, Севастополь</li><li><b>Каспийский:</b> Махачкала, Астрахань</li><li><b>Северный:</b> Мурманск, Архангельск (первый морской порт, 1584)</li></ul>
+<h3>Авиационный</h3><ul><li>самый дорогой и самый быстрый</li><li>в основном пассажиры на дальние расстояния (4/5 перевозок); срочные и скоропортящиеся грузы</li><li>Москва — 1/2 всех отправлений</li></ul>
+<h3>Развитие</h3><ul><li><b>Транспортный узел</b> — где сходятся несколько видов транспорта или путей и переваливают грузы. Крупнейшие: Москва, Петербург</li><li><b>Магистрали</b> — главные, самые мощные пути</li><li>Крымский мост, трасса «Таврида», коридоры «Запад–Восток» и «Север–Юг», Севморпуть, скоростные ж/д</li></ul>
+</details>
+
+<details><summary>§18. Социальная инфраструктура</summary>
+<p><b>Услуга</b> — деятельность, не создающая нового вещественного продукта, но меняющая его качество или дающая благо в форме деятельности. Сфера услуг — третичный сектор.</p>
+<h3>Два вида услуг</h3><ul><li>доведение товаров до потребителя и их обслуживание (торговля, ремонт)</li><li>услуги, неотделимые от исполнителя (врач, учитель, актёр)</li></ul>
+<h3>Группы</h3><ul><li>общехозяйственные: торговля, пассажирский транспорт, связь, ЖКХ</li><li>деловые: банки, реклама, консалтинг</li><li>социальные: образование, здравоохранение, культура, юристы</li><li>личные: гостиницы, бытовые услуги, туризм, общепит</li></ul>
+<h3>Частота спроса</h3><ul><li><b>ежедневные:</b> продукты, школа, детсад, транспорт — нужна близость</li><li><b>периодические:</b> парикмахерская, прачечная, кино</li><li><b>эпизодические:</b> театр, музей, туризм, крупные покупки — главное качество</li></ul>
+<p><b>Территориальная система обслуживания</b> — взаимосвязанные учреждения на одной территории. Пример (медицина): фельдшерский пункт → участковая больница → районная → областная.</p>
+<p><b>Центр обслуживания</b> — населённый пункт или район, притягивающий потребителей извне.</p>
+<p>В селе все услуги в каждом пункте разместить нельзя: мало людей.</p>
+<p><b>Наука</b> — новый вид ресурсов. Научные центры: Новосибирский академгородок, Черноголовка, Пущино, Протвино. Технополис — Силиконовая долина (США).</p>
+</details>
+
+<details><summary>§20. Информационная инфраструктура</summary>
+<p><b>Включает:</b> информационные ресурсы, технологии и системы связи.</p>
+<p>Информация — нематериальный, неисчерпаемый ресурс. Связь — средство её приёма и передачи.</p>
+<h3>Этапы связи</h3><ul><li>почтовая (много веков)</li><li>электрическая с XIX в.: телеграф, телефон, радио</li><li>«информационный взрыв» в последней трети XX в.: компьютеры, Интернет, спутники</li></ul>
+<p><b>Проблемы:</b> достоверность информации и информационная безопасность.</p>
+<p><b>Влияние:</b> расстояние меньше влияет на себестоимость, размещать людей и производство можно свободнее. Деятельность тяготеет к узлам и линиям телекоммуникаций.</p>
+<p>Н. Н. Баранский: территориальная организация общества — «душа географии».</p>
+<h3>Цифры</h3><ul><li>телефонов на 100 человек в 1990: Россия 14, мир 35, Швеция 70; сейчас в России около 200</li><li>пользователи Интернета: 2000 — 2%, 2017 — 84%</li><li>оптоволокно: Москва – Хабаровск, – Петербург, – Новороссийск</li></ul>
+</details>
+<small>Цифры даны по учебнику.</small>
+</section>
+
+<section id="test" class="hide">
+<div class="f" id="filters"></div>
+<div id="q"></div>
+</section>
+</main>
+<script>
+const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand()}
+// [параграф, вопрос, верный, неверные...]
+const Q=[
+[16,"Что такое инфраструктура?","Отрасли, обслуживающие производство и жизнь общества","Только дороги и мосты","Отрасли, добывающие сырьё","Все заводы страны"],
+[16,"Как вычисляют грузооборот?","Масса груза × расстояние","Масса груза × скорость","Масса груза : расстояние","Число рейсов × массу"],
+[16,"Кто лидирует по массе перевезённых грузов?","Автомобильный","Железнодорожный","Морской","Авиационный"],
+[16,"Доля ж/д в грузообороте (2017)","45%","17%","65%","5%"],
+[16,"Какой транспорт основной в России?","Железнодорожный","Автомобильный","Речной","Авиационный"],
+[16,"Первая железная дорога России (1837)","Петербург – Павловск","Петербург – Москва","Москва – Казань","Москва – Нижний Новгород"],
+[16,"Когда открылась дорога Петербург – Москва?","1851","1837","1903","1916"],
+[16,"Какая магистраль идёт Тайшет – Братск – Тында – Советская Гавань?","Байкало-Амурская","Транссибирская","Южносибирская","Кавказская"],
+[16,"Сколько магистралей отходит от Москвы?","11","5","8","15"],
+[16,"Главное достоинство автотранспорта","Манёвренность и доставка прямо потребителю","Самая низкая себестоимость","Самая большая грузоподъёмность","Независимость от дорог"],
+[16,"Что перевозит трубопроводный транспорт?","Нефть, нефтепродукты, газ","Зерно и лес","Только воду","Пассажиров"],
+[17,"Что составляет 3/4 грузов речного транспорта?","Минерально-строительные материалы","Нефть","Зерно","Лес"],
+[17,"Главный речной бассейн по грузообороту","Волго-Камский","Обь-Иртышский","Ленский","Амурский"],
+[17,"Главный недостаток водного транспорта","Зависимость от природных условий","Высокая себестоимость","Малая грузоподъёмность","Искусственные дорогие пути"],
+[17,"Что такое каботажное плавание?","Морские перевозки внутри страны","Плавание во льдах","Международные перевозки","Перевозки по каналам"],
+[17,"Крупный порт Тихоокеанского бассейна","Владивосток","Санкт-Петербург","Мурманск","Новороссийск"],
+[17,"Крупный порт Черноморско-Азовского бассейна","Новороссийск","Усть-Луга","Ванино","Махачкала"],
+[17,"Первый морской порт России","Архангельск","Мурманск","Санкт-Петербург","Астрахань"],
+[17,"Самый дорогой и быстрый транспорт","Авиационный","Морской","Железнодорожный","Автомобильный"],
+[17,"Что такое транспортный узел?","Пункт, где сходятся виды транспорта или пути","Самая длинная дорога","Любая остановка","Склад нефти"],
+[18,"Что такое услуга?","Деятельность, не создающая нового вещественного продукта","Производство товаров","Добыча ресурсов","Любой купленный предмет"],
+[18,"К какому сектору относится сфера услуг?","Третичному","Первичному","Вторичному","Ни к какому"],
+[18,"Какая услуга эпизодическая?","Посещение музея","Покупка хлеба","Поездка в школу","Коммунальные услуги"],
+[18,"Какая услуга периодическая?","Посещение парикмахерской","Детский сад","Покупка молока","Туристическая поездка"],
+[18,"Что главное для эпизодических услуг?","Качество","Близость к дому","Дешевизна","Ежедневная доступность"],
+[18,"Что относится к деловым услугам?","Банковская деятельность","Туризм","Здравоохранение","Розничная торговля"],
+[18,"Низшее звено системы медобслуживания","Фельдшерский пункт","Областная больница","Районная больница","Поликлиника"],
+[20,"Что включает информационная инфраструктура?","Ресурсы, технологии и системы связи","Только Интернет","Только почту и телефон","Школы и библиотеки"],
+[20,"Когда появилась электрическая связь?","В XIX веке","В XVII веке","В конце XX века","В XXI веке"],
+[20,"Доля пользователей Интернета в России в 2017 г.","84%","2%","50%","96%"],
+[20,"Кто назвал территориальную организацию общества «душой географии»?","Н. Н. Баранский","Э. Тоффлер","М. В. Ломоносов","Д. И. Менделеев"],
+[20,"Самая протяжённая из названных оптоволоконных линий","Москва – Хабаровск","Москва – Петербург","Москва – Новороссийск","Петербург – Выборг"]
+];
+const $=id=>document.getElementById(id);
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+let list,i,score,wrong;
+function start(items){list=mix(items);i=score=0;wrong=[];show()}
+function show(){
+ const box=$("q");box.innerHTML="";
+ if(i>=list.length){
+  box.append(el("h2","Результат: "+score+" из "+list.length));
+  if(wrong.length){const b=el("button","Повторить ошибки ("+wrong.length+")","main o"),w=wrong;b.onclick=()=>start(w);box.append(b)}
+  const r=el("button","Пройти заново","o");r.onclick=()=>start(list);box.append(r);return;
+ }
+ const [p,text,right,...other]=list[i];
+ box.append(el("small","§"+p+" · вопрос "+(i+1)+" из "+list.length),el("h2",text));
+ const btns=mix([right,...other]).map(t=>{const b=el("button",t,"o");box.append(b);return b});
+ btns.forEach(b=>b.onclick=()=>{
+  btns.forEach(x=>{x.disabled=true;if(x.textContent===right)x.classList.add("ok")});
+  const ok=b.textContent===right;if(ok)score++;else{b.classList.add("no");wrong.push(list[i])}
+  if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred(ok?"success":"error");
+  const n=el("button","Дальше","main o");n.onclick=()=>{i++;show()};box.append(n);
+ });
+}
+[0,16,17,18,20].forEach(p=>{const b=el("button",p?"§"+p:"Все",p?"":"on");b.onclick=()=>{[...$("filters").children].forEach(x=>x.className="");b.className="on";start(p?Q.filter(q=>q[0]===p):Q)};$("filters").append(b)});
+start(Q);
+function tab(t){$("notes").classList.toggle("hide",t);$("test").classList.toggle("hide",!t);$("bt").className=t?"on":"";$("bn").className=t?"":"on";scrollTo(0,0)}
+$("bn").onclick=()=>tab(false);$("bt").onclick=()=>tab(true);
+</script>
+</body>
+</html>
